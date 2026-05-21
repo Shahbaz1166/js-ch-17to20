@@ -1,0 +1,661 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>JS Assignment (Ch 17-20)</title>
+    <style>
+      body {
+        font-family: Arial, sans-serif;
+        background-color: #f4f7f6;
+        color: #333;
+        margin: 0;
+        padding: 20px;
+      }
+      .container {
+        max-width: 800px;
+        margin: 0 auto;
+        background: #ffffff;
+        padding: 30px;
+        border-radius: 8px;
+        box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+      }
+      h1 {
+        text-align: center;
+        color: #2c3e50;
+        border-bottom: 2px solid #3498db;
+        padding-bottom: 10px;
+      }
+      .question-card {
+        background: #fafafa;
+        border-left: 5px solid #3498db;
+        padding: 15px;
+        margin: 20px 0;
+        border-radius: 0 4px 4px 0;
+      }
+      h3 {
+        margin-top: 0;
+        color: #2c3e50;
+      }
+      p {
+        font-style: italic;
+        color: #666;
+      }
+      button {
+        background-color: #3498db;
+        color: white;
+        border: none;
+        padding: 10px 20px;
+        font-size: 14px;
+        cursor: pointer;
+        border-radius: 4px;
+      }
+      button:hover {
+        background-color: #2980b9;
+      }
+      .output-box {
+        margin-top: 15px;
+        padding: 12px;
+        background: #eef2f5;
+        border-radius: 4px;
+        font-family: monospace;
+        white-space: pre-line;
+        display: none;
+        border: 1px solid #dcdde1;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="container">
+      <h1>JavaScript Assignment (Chapters 17-20)</h1>
+
+      <div class="question-card">
+        <h3>Helper function to show output on screen</h3>
+        <h4>CODE:</h4>
+        <pre>
+        function displayOutput(id, text) {
+
+        var element = document.getElementById(id);
+
+        element.style.display = "block";
+
+        element.innerText = text;
+
+      }
+        </pre>
+      </div>
+
+      <div class="question-card">
+        <h3>Q1. Empty Multidimensional Array</h3>
+        <p>
+          Declare and initialize an empty multidimensional array (Array of
+          arrays).
+        </p>
+        <h4>CODE:</h4>
+        <pre>
+        function runQ1() {
+
+        var emptyMultiArray = [[]];
+
+        displayOutput("output1","Empty Multidimensional Array declared successfully.",
+       
+        );
+      }</pre
+        >
+        <button onclick="runQ1()">Run Code</button>
+        <div id="output1" class="output-box"></div>
+      </div>
+
+      <div class="question-card">
+        <h3>Q2. Matrix Initialization</h3>
+        <p>
+          Declare and initialize a multidimensional array representing the
+          matrix.
+        </p>
+        <h4>CODE:</h4>
+        <pre>
+ 
+        function runQ2() {
+
+        var matrix = [
+
+          [0, 1, 2, 3],
+          [1, 0, 1, 2],
+          [2, 1, 0, 1],
+        ];
+
+        var result = "";
+
+        for (var i = 0; i < matrix.length; i++) {
+
+          for (var j = 0; j < matrix[i].length; j++) {
+
+            result = result + matrix[i][j] + " ";
+
+          }
+          result = result + "\n";
+
+        }
+
+        displayOutput("output2", "Matrix Initialized:\n" + result);
+      }</pre
+        >
+        <button onclick="runQ2()">Run Code</button>
+        <div id="output2" class="output-box"></div>
+      </div>
+
+      <div class="question-card">
+        <h3>Q3. Numeric Counting 1 to 10</h3>
+        <p>Write a program to print numeric counting from 1 to 10.</p>
+        <h4>CODE:</h4>
+        <pre>
+        function runQ3() {
+
+        var result = "";
+
+        for (var i = 1; i <= 10; i++) {
+
+          result = result + i + "\n";
+
+        }
+
+        displayOutput("output3", result);
+
+      }</pre
+        >
+        <button onclick="runQ3()">Run Code</button>
+        <div id="output3" class="output-box"></div>
+      </div>
+
+      <div class="question-card">
+        <h3>Q4. Custom Multiplication Table</h3>
+        <p>
+          Write a program to print multiplication table of any number using for
+          loop. Table number & length should be taken as an input from user.
+        </p>
+        <h4>CODE:</h4>
+        <pre>
+        function runQ4() {
+
+        var tableNumber = prompt(
+
+          "Enter a number to show its multiplication table:",
+
+        );
+        var tableLength = prompt("Enter length of multiplication table:");
+
+        
+        tableNumber = parseInt(tableNumber);
+
+        tableLength = parseInt(tableLength);
+
+        var result =
+
+          "Multiplication table of " +
+
+          tableNumber +
+
+          "\nLength " +
+
+          tableLength +
+
+          "\n\n";
+
+        for (var i = 1; i <= tableLength; i++) {
+
+          var answer = tableNumber * i;
+
+          result = result + tableNumber + " x " + i + " = " + answer + "\n";
+
+        }
+
+        displayOutput("output4", result);
+        
+      }</pre
+        >
+        <button onclick="runQ4()">Run Code</button>
+        <div id="output4" class="output-box"></div>
+      </div>
+
+      <div class="question-card">
+        <h3>Q5. Iterating Through Fruit Array</h3>
+        <p>
+          Write a program to print items of the following array using for loop:
+          fruits = ["apple", "banana", "mango", "orange", "strawberry"]
+        </p>
+        <h4>CODE:</h4>
+        <pre>
+        function runQ5() {
+
+        var fruits = ["apple", "banana", "mango", "orange", "strawberry"];
+
+        var result = "";
+
+       
+        for (var i = 0; i < fruits.length; i++) {
+
+          result = result + fruits[i] + "\n";
+
+        }
+
+        result = result + "\n--- Index Details ---\n\n";
+
+        
+        for (var i = 0; i < fruits.length; i++) {
+
+          result = result + "Element at index " + i + " is " + fruits[i] + "\n";
+
+        }
+
+        displayOutput("output5", result);
+
+      }</pre
+        >
+        <button onclick="runQ5()">Run Code</button>
+        <div id="output5" class="output-box"></div>
+      </div>
+
+      <div class="question-card">
+        <h3>Q6. Series Generation</h3>
+        <p>
+          Generate Counting, Reverse counting, Even, Odd, and Series (2k,
+          4k...).
+        </p>
+        <h4>CODE:</h4>
+        <pre>
+function runQ6() {
+        var result = "";
+
+        // a. Counting
+        result = result + "Counting:\n";
+        for (var i = 1; i <= 15; i++) {
+          result = result + i + ", ";
+        }
+        result = result + "\n\n";
+
+        // b. Reverse counting
+        result = result + "Reverse counting:\n";
+        for (var i = 10; i >= 1; i--) {
+          result = result + i + ", ";
+        }
+        result = result + "\n\n";
+
+        // c. Even
+        result = result + "Even:\n";
+        for (var i = 0; i <= 20; i = i + 2) {
+          result = result + i + ", ";
+        }
+        result = result + "\n\n";
+
+        // d. Odd
+        result = result + "Odd:\n";
+        for (var i = 1; i < 20; i = i + 2) {
+          result = result + i + ", ";
+        }
+        result = result + "\n\n";
+
+        // e. Series
+        result = result + "Series:\n";
+        for (var i = 2; i <= 20; i = i + 2) {
+          result = result + i + "k, ";
+        }
+
+        displayOutput("output6", result);
+      }</pre
+        >
+        <button onclick="runQ6()">Run Code</button>
+        <div id="output6" class="output-box"></div>
+      </div>
+
+      <div class="question-card">
+        <h3>Q7. Bakery Search</h3>
+        <p>
+          Enable "search by user input" in the bakery array. Prompt the user
+          whether the given item is found or not.
+        </p>
+        <h4>CODE:</h4>
+        <pre>
+ 
+        function runQ7() {
+
+        var A = ["cake", "apple pie", "cookie", "chips", "patties"];
+
+        var userInput = prompt(
+
+          "Welcome to ABC Bakery. What do you want to order sir/ma'am?",
+
+        );
+
+        if (userInput === null || userInput === "") {
+
+          return;
+
+        }
+
+        
+        userInput = userInput.toLowerCase();
+
+        var found = false;
+        var index = -1;
+
+        
+        for (var i = 0; i < A.length; i++) {
+
+          if (A[i] === userInput) {
+
+            found = true;
+
+            index = i;
+
+            break;
+          }
+        }
+
+        if (found === true) {
+            
+          var msg =
+
+            userInput + " is available at index " + index + " in our bakery.";
+
+          displayOutput("output7", msg);
+
+          alert(msg);
+
+        } else {
+
+          var msg =
+
+            "We are sorry. " + userInput + " is not available in our bakery.";
+
+          displayOutput("output7", msg);
+
+          alert(msg);
+
+        }
+      }</pre
+        >
+        <button onclick="runQ7()">Run Code</button>
+        <div id="output7" class="output-box"></div>
+      </div>
+
+      <div class="question-card">
+        <h3>Q8. Find the Largest Number</h3>
+        <p>
+          Identify the largest number in the given array: [24, 53, 78, 91, 12]
+        </p>
+        <h4>CODE:</h4>
+        <pre>
+        function runQ8() {
+        var array8 = [24, 53, 78, 91, 12];
+        var largest = array8[0];
+
+        for (var i = 1; i < array8.length; i++) {
+          if (array8[i] > largest) {
+            largest = array8[i];
+          }
+        }
+
+        var result = "Array items: " + array8.join(", ") + "\n";
+        result = result + "The largest number is " + largest;
+        displayOutput("output8", result);
+      }</pre
+        >
+        <button onclick="runQ8()">Run Code</button>
+        <div id="output8" class="output-box"></div>
+      </div>
+
+      <div class="question-card">
+        <h3>Q9. Find the Smallest Number</h3>
+        <p>
+          Identify the smallest number in the given array: [24, 53, 78, 91, 12]
+        </p>
+        <h4>CODE:</h4>
+        <pre>
+        function runQ9() {
+        var array9 = [24, 53, 78, 91, 12];
+        var smallest = array9[0];
+
+        for (var i = 1; i < array9.length; i++) {
+          if (array9[i] < smallest) {
+            smallest = array9[i];
+          }
+        }
+
+        var result = "Array items: " + array9.join(", ") + "\n";
+        result = result + "The smallest number is " + smallest;
+        displayOutput("output9", result);
+      }</pre
+        >
+        <button onclick="runQ9()">Run Code</button>
+        <div id="output9" class="output-box"></div>
+      </div>
+
+      <div class="question-card">
+        <h3>Q10. Multiples of 5</h3>
+        <p>Write a program to print multiples of 5 ranging 1 to 100.</p>
+        <h4>CODE:</h4>
+        <pre>
+        function runQ10() {
+
+        var result = "";
+
+        for (var i = 5; i <= 100; i = i + 5) {
+
+          result = result + i + ", ";
+
+        }
+        displayOutput("output10", result);
+
+      }</pre
+        >
+        <button onclick="runQ10()">Run Code</button>
+        <div id="output10" class="output-box"></div>
+      </div>
+    </div>
+
+    <script>
+      function displayOutput(id, text) {
+        var element = document.getElementById(id);
+        element.style.display = "block";
+        element.innerText = text;
+      }
+
+      // 1.
+      function runQ1() {
+        var emptyMultiArray = [[]];
+        displayOutput(
+          "output1",
+          "Empty Multidimensional Array declared successfully.",
+        );
+      }
+
+      // 2.
+      function runQ2() {
+        var matrix = [
+          [0, 1, 2, 3],
+          [1, 0, 1, 2],
+          [2, 1, 0, 1],
+        ];
+
+        var result = "";
+        for (var i = 0; i < matrix.length; i++) {
+          for (var j = 0; j < matrix[i].length; j++) {
+            result = result + matrix[i][j] + " ";
+          }
+          result = result + "\n";
+        }
+
+        displayOutput("output2", "Matrix Initialized:\n" + result);
+      }
+
+      // 3.
+      function runQ3() {
+        var result = "";
+        for (var i = 1; i <= 10; i++) {
+          result = result + i + "\n";
+        }
+        displayOutput("output3", result);
+      }
+
+      // 4.
+      function runQ4() {
+        var tableNumber = prompt(
+          "Enter a number to show its multiplication table:",
+        );
+        var tableLength = prompt("Enter length of multiplication table:");
+
+        tableNumber = parseInt(tableNumber);
+        tableLength = parseInt(tableLength);
+
+        var result =
+          "Multiplication table of " +
+          tableNumber +
+          "\nLength " +
+          tableLength +
+          "\n\n";
+
+        for (var i = 1; i <= tableLength; i++) {
+          var answer = tableNumber * i;
+          result = result + tableNumber + " x " + i + " = " + answer + "\n";
+        }
+        displayOutput("output4", result);
+      }
+
+      // 5.
+      function runQ5() {
+        var fruits = ["apple", "banana", "mango", "orange", "strawberry"];
+        var result = "";
+
+        for (var i = 0; i < fruits.length; i++) {
+          result = result + fruits[i] + "\n";
+        }
+
+        result = result + "\n--- Index Details ---\n\n";
+
+        for (var i = 0; i < fruits.length; i++) {
+          result = result + "Element at index " + i + " is " + fruits[i] + "\n";
+        }
+        displayOutput("output5", result);
+      }
+
+      // 6.
+      function runQ6() {
+        var result = "";
+
+        // a. Counting
+        result = result + "Counting:\n";
+        for (var i = 1; i <= 15; i++) {
+          result = result + i + ", ";
+        }
+        result = result + "\n\n";
+
+        // b. Reverse counting
+        result = result + "Reverse counting:\n";
+        for (var i = 10; i >= 1; i--) {
+          result = result + i + ", ";
+        }
+        result = result + "\n\n";
+
+        // c. Even
+        result = result + "Even:\n";
+        for (var i = 0; i <= 20; i = i + 2) {
+          result = result + i + ", ";
+        }
+        result = result + "\n\n";
+
+        // d. Odd
+        result = result + "Odd:\n";
+        for (var i = 1; i < 20; i = i + 2) {
+          result = result + i + ", ";
+        }
+        result = result + "\n\n";
+
+        // e. Series
+        result = result + "Series:\n";
+        for (var i = 2; i <= 20; i = i + 2) {
+          result = result + i + "k, ";
+        }
+
+        displayOutput("output6", result);
+      }
+
+      // 7.
+      function runQ7() {
+        var A = ["cake", "apple pie", "cookie", "chips", "patties"];
+        var userInput = prompt(
+          "Welcome to ABC Bakery. What do you want to order sir/ma'am?",
+        );
+
+        if (userInput === null || userInput === "") {
+          return;
+        }
+
+        userInput = userInput.toLowerCase();
+
+        var found = false;
+        var index = -1;
+
+        for (var i = 0; i < A.length; i++) {
+          if (A[i] === userInput) {
+            found = true;
+            index = i;
+            break;
+          }
+        }
+
+        if (found === true) {
+          var msg =
+            userInput + " is available at index " + index + " in our bakery.";
+          displayOutput("output7", msg);
+          alert(msg);
+        } else {
+          var msg =
+            "We are sorry. " + userInput + " is not available in our bakery.";
+          displayOutput("output7", msg);
+          alert(msg);
+        }
+      }
+
+      // 8.
+      function runQ8() {
+        var array8 = [24, 53, 78, 91, 12];
+        var largest = array8[0];
+
+        for (var i = 1; i < array8.length; i++) {
+          if (array8[i] > largest) {
+            largest = array8[i];
+          }
+        }
+
+        var result = "Array items: " + array8.join(", ") + "\n";
+        result = result + "The largest number is " + largest;
+        displayOutput("output8", result);
+      }
+
+      // 9.
+      function runQ9() {
+        var array9 = [24, 53, 78, 91, 12];
+        var smallest = array9[0];
+
+        for (var i = 1; i < array9.length; i++) {
+          if (array9[i] < smallest) {
+            smallest = array9[i];
+          }
+        }
+
+        var result = "Array items: " + array9.join(", ") + "\n";
+        result = result + "The smallest number is " + smallest;
+        displayOutput("output9", result);
+      }
+
+      // 10.
+      function runQ10() {
+        var result = "";
+        for (var i = 5; i <= 100; i = i + 5) {
+          result = result + i + ", ";
+        }
+        displayOutput("output10", result);
+      }
+    </script>
+  </body>
+</html>
